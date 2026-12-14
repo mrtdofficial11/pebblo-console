@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 246 30% 15%;
+    --surface: 0 0% 100%;
+    --page: 240 20% 97%;
+    --border: 240 18% 90%;
+    --muted: 240 22% 95%;
+    --muted-foreground: 240 10% 43%;
+    --primary: 248 73% 57%;
+    --primary-foreground: 0 0% 100%;
+    --critical: 0 72% 51%;
+    --medium: 30 90% 33%;
+    --low: 221 83% 53%;
+    --pass: 156 78% 26%;
+  }
+  * { @apply border-border; }
+  html { color-scheme: light; }
+  body { @apply bg-page text-foreground font-sans antialiased; }
+  body:has(dialog[open]) { overflow: hidden; }
+  dialog { max-height: calc(100dvh - 1.5rem); }
+  input, textarea, select { accent-color: hsl(var(--primary)); }
+  :focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background; }
+}
+
+/* Only paged lists occupy the remaining viewport. Detail pages keep their natural height. */
+.admin-content:has(.list-card) {
+  height: 100dvh;
+  min-height: 25rem;
+}
+.admin-content:has(.list-card) > header {
+  flex-shrink: 0;
+}
+main:has(> .list-card) {
+  @apply flex min-h-0 flex-col py-4;
+}
+main:has(> .list-card) .page-heading {
+  @apply mb-4 shrink-0;
+}
+.list-card {
+  container-type: inline-size;
+}
+@container (max-width: 21rem) {
+  .chart-ticks > span:nth-child(2 of :not(:empty)) > span,
+  .chart-ticks > span:nth-last-child(2 of :not(:empty)) > span {
+    display: none;
+  }
+}
+.list-toolbar > .list-search {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.list-toolbar [role="radiogroup"] + .list-search {
+  margin-left: auto;
+}
+.list-toolbar > select {
+  max-width: 17rem;
+}
+.list-toolbar > button {
+  @apply whitespace-nowrap border-primary/20 bg-primary/5 text-primary hover:bg-primary/10;
+}
+.table-wrap tbody tr:hover {
+  @apply bg-primary/5;
+}
+.table-wrap td button {
+  white-space: nowrap;
+}
+.table-wrap td button[aria-expanded="true"] {
+  white-space: normal;
+}
+.list-body {
+  container-type: size;
+  --head-height: 36px;
+  scroll-padding-top: var(--head-height);
+}
+/* Size the rows from the real space left after the toolbar and pager wrap. */
+.list-body > * {
+  --row-height: clamp(36px, calc((100cqh - var(--head-height) - 1px) / 10), 68px);
+}
+.list-body .table-wrap {
+  overflow: visible;
+}
+.list-body table {
+  @apply table-fixed border-separate border-spacing-0;
+}
+.list-body thead {
+  @apply sticky top-0 z-[1] bg-page;
+}
+.list-body th {
+  height: var(--head-height);
+  @apply border-b py-0;
+}
+.list-body :is(td, th) {
+  @apply px-2 first:pl-4 last:pr-4;
+}
+.list-body td {
+  height: var(--row-height);
+  @apply py-0 leading-[18px];
+}
+.list-body tbody tr:not(:last-child) td {
+  @apply border-b;
+}
+.list-body tbody tr:focus-within {
+  @apply bg-primary/5;
+}
+.list-body td a {
+  @apply hover:text-primary;
+}
+.list-body td button:not([aria-expanded]) {
+  @apply h-8 text-xs;
+}
+.list-body summary {
+  min-height: clamp(36px, calc(10cqh - 1px), 68px);
+}
+@container (max-width: 58rem) {
+  .person-initials {
+    display: none;
+  }
+}
+@container (max-width: 44rem) {
+  .list-body summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    @apply gap-x-1 text-xs;
+  }
+  .list-body summary > :nth-child(2) {
+    grid-area: 1 / 1;
+  }
+  .list-body summary > :nth-child(3) {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+  .list-toolbar, .list-pager {
+    @apply px-2 py-2;
+  }
+  .list-toolbar [role="radiogroup"] {
+    @apply w-full;
+  }
+  .list-toolbar [role="radio"] {
+    @apply flex-1 whitespace-nowrap px-1 text-xs;
+  }
+  .list-toolbar > .list-search {
+    @apply max-w-none;
+    flex-basis: 7rem;
+  }
+  .list-toolbar > select {
+    @apply max-w-[44%] text-xs;
+  }
+  .list-pager {
+    @apply text-xs;
+  }
+  .list-pager > div {
+    @apply gap-2;
+  }
+  .list-pager .page-number {
+    display: none;
+  }
+  .list-pager .page-summary {
+    display: inline;
+  }
+}
+@container (max-width: 25rem) {
+  .list-toolbar:has(> button) > .list-search {
+    flex-basis: 100%;
+  }
+  .list-toolbar:has(> button) > select {
+    @apply max-w-[63%] flex-1;
+  }
+  .list-pager label span {
+    display: none;
+  }
+}
+@media (max-height: 760px), (max-width: 767px) {
+  main:has(> .list-card) {
+    @apply py-2.5;
+  }
+  main:has(> .list-card) .page-heading {
+    @apply mb-2;
+  }
+  main:has(> .list-card) .page-heading p {
+    @apply mt-0 text-xs;
+  }
+}
+@media (max-width: 767px) {
+  main:has(> .list-card) {
+    @apply px-2;
+  }
+  main:has(> .list-card) .page-heading {
+    @apply px-1;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1119px) {
+  .admin-sidebar {
+    width: 12.5rem;
+  }
+  .admin-sidebar .admin-nav {
+    @apply px-1;
+  }
+  .admin-content > :is(main, header) {
+    @apply px-2.5;
+  }
+}
+@media (max-height: 790px) {
+  .admin-nav {
+    @apply space-y-3 py-3;
+  }
+  .admin-nav a {
+    @apply py-1.5;
+  }
+}
+@media (max-height: 700px) {
+  .admin-content > header, .admin-sidebar > div:first-child {
+    @apply h-12;
+  }
+  main:has(> .list-card) {
+    @apply py-1.5;
+  }
+  .list-toolbar, .list-pager {
+    @apply gap-1 py-1.5;
+  }
+  .list-toolbar :is(input, select) {
+    @apply h-8;
+  }
+  .list-toolbar [role="radio"] {
+    @apply py-1;
+  }
+  .list-body {
+    --head-height: 30px;
+  }
+}
+@media (max-width: 1023px) and (max-height: 700px) {
+  main:has(> .list-card) .page-heading h2 {
+    @apply text-base leading-5;
+  }
+  main:has(> .list-card) .page-heading {
+    @apply mb-1;
+  }
+}
