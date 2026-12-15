@@ -46,7 +46,7 @@ jobs:
           build-args: |
             VITE_API_URL=https://api.example.com/api/v1
             VITE_APP_URL=https://app.example.com
-          tags: pebblo-admin:ci
+          tags: pebblo-console:ci
           cache-from: type=gha,scope=admin
           cache-to: type=gha,mode=max,scope=admin
       - name: Caddyfile is valid
